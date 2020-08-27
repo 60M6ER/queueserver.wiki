@@ -1,7 +1,7 @@
 1. Устанавливаем Java.
 2. Качаем .jar и application.properties к нему по пути "/home/admin/queue_server"
 Содержание файла application.properties:
-<pre><code>spring.datasource.url=jdbc:postgresql:[АКТУАЛЬНЫЙ АДРЕС БАЗЫ ДАННЫХ ОЧЕРЕДИ]
+<pre><code>spring.datasource.url=jdbc:postgresql://[АКТУАЛЬНЫЙ АДРЕС БАЗЫ ДАННЫХ ОЧЕРЕДИ]
 spring.datasource.username=queueServer
 spring.datasource.password=157456
 
