@@ -1,11 +1,11 @@
 1. Устанавливаем chromium
 2. создаем start.sh для автоматического запуска chromium
 
-`#!/bin/bash
-while true; do chromium-browser --kiosk --incognito [актуальный адрес сервера очереди]; sleep 5s; done`
+<pre><code>#!/bin/bash
+while true; do chromium-browser --kiosk --incognito [актуальный адрес сервера очереди]; sleep 5s; done</code></pre>
 
 3. Добавляем в автозапуск скрипт.
-![](http://www.varia-nt.ru/wp-content/uploads/2017/12/avto-start.png)
+!http://www.varia-nt.ru/wp-content/uploads/2017/12/avto-start.png!
 
 4. Настраиваем принтер
 5. Через Printer Setting Tools:
@@ -13,17 +13,20 @@ while true; do chromium-browser --kiosk --incognito [актуальный адр
 - скорость 115200
 - размеры текста меняем с 2 на 8.
 
-6. качаем printservice.jar и application.properties к нему
+6. Устанавливаем Java.
+
+7. качаем printservice.jar и application.properties к нему
 Содержание application.properties:
-`server.port=2525
+
+<pre><code>server.port=2525
 
 COMPort=/dev/ttyUSB0
-COMParam=115200;8;1;0`
+COMParam=115200;8;1;0</code></pre>
 
 Помещаем в домашнюю папку юзера.
 
-7. Создаем файл "sudo nano /etc/systemd/system/printservice.service"
-`[Unit]
+8. Создаем файл "sudo nano /etc/systemd/system/printservice.service"
+<pre><code>[Unit]
 
 Description = Print service from http to COM
 Wants=network-online.target
@@ -42,16 +45,16 @@ User=kiosk
 
 [Install]
 
-WantedBy=multi-user.target`
+WantedBy=multi-user.target</code></pre>
 
-8. Обновляем systemd "systemctl daemon-reload"
-9. Запускаем службу "systemctl start printservice"
-10. Проверяем статус "systemctl status printservice"
+9. Обновляем systemd "systemctl daemon-reload"
+10. Запускаем службу "systemctl start printservice"
+11. Проверяем статус "systemctl status printservice"
 Должно быть что-то вроде этого:
-`<pre><font color="#8AE234"><b>kiosk@kiosk-NUC8CCHK</b></font>:<font color="#729FCF"><b>~</b></font>$ systemctl status printservice
-<font color="#8AE234"><b>●</b></font> printservice.service - Print service from http to COM
+<pre><code>kiosk@kiosk-NUC8CCHK:~$ systemctl status printservice
+● printservice.service - Print service from http to COM
    Loaded: loaded (/etc/systemd/system/printservice.service; enabled; vendor pre
-   Active: <font color="#8AE234"><b>active (running)</b></font> since Wed 2020-08-26 18:30:47 MSK; 14h ago
+   Active: active (running) since Wed 2020-08-26 18:30:47 MSK; 14h ago
  Main PID: 3275 (java)
     Tasks: 37 (limit: 4443)
    CGroup: /system.slice/printservice.service
@@ -66,4 +69,4 @@ WantedBy=multi-user.target`
 авг 27 08:04:31 kiosk-NUC8CCHK java[3275]: 2020-08-27 08:04:31.248  INFO 3275 --
 авг 27 08:04:38 kiosk-NUC8CCHK java[3275]: 2020-08-27 08:04:38.356  INFO 3275 --
 авг 27 08:04:47 kiosk-NUC8CCHK java[3275]: 2020-08-27 08:04:47.465  INFO 3275 --
-авг 27 08:50:47 kiosk-NUC8CCHK java[3275]: 2020-08-27 08:50:47.931  INFO 3275 --</pre>`
+авг 27 08:50:47 kiosk-NUC8CCHK java[3275]: 2020-08-27 08:50:47.931  INFO 3275 --</code></pre>
