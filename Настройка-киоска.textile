@@ -2,7 +2,7 @@
 2. создаем start.sh для автоматического запуска chromium
 
 <pre><code>#!/bin/bash
-while true; do chromium-browser --kiosk --incognito [актуальный адрес сервера очереди]; sleep 5s; done</code></pre>
+while true; do chromium-browser --kiosk --incognito [АКТУАЛЬНЫЙ АДРЕС СЕРВЕРА ОЧЕРЕДИ]; sleep 5s; done</code></pre>
 
 3. Добавляем в автозапуск скрипт.
 !http://www.varia-nt.ru/wp-content/uploads/2017/12/avto-start.png!
