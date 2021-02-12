@@ -1,4 +1,4 @@
 Welcome to the queueserver wiki!
 
-Актуальный адрес сервера очереди: http://msk-queue.baikal.local/kiosk
-Актуальный адрес базы данных очереди: msk-queue.baikal.local/Queue
+Актуальный адрес сервера очереди: http://----/kiosk
+Актуальный адрес базы данных очереди: ----/Queue
